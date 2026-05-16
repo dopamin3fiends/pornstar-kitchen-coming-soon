@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Pornstar Kitchen — Something entirely unique is coming." />
+  <title>Pornstar Kitchen — Coming Soon</title>
+
+  <style>
+    /* ── Reset ──────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Root Tokens ────────────────────────────────────── */
+    :root {
+      --bg:        #121212;
+      --surface:   #1a1a1a;
+      --fg:        #ffffff;
+      --fg-muted:  #a0a0a0;
+      --accent:    #00dd85;
+      --accent-dim: rgba(0, 221, 133, 0.12);
+      --font:      -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --radius:    6px;
+      --transition: 0.3s ease;
+    }
+
+    /* ── Base ───────────────────────────────────────────── */
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Background grid texture ────────────────────────── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,221,133,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,221,133,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Layout ─────────────────────────────────────────── */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── Sigil / Mark ───────────────────────────────────── */
+    .sigil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      margin-bottom: 2.5rem;
+      box-shadow: 0 0 24px var(--accent-dim), 0 0 48px rgba(0,221,133,0.06);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .sigil svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 24px var(--accent-dim), 0 0 48px rgba(0,221,133,0.06); }
+      50%       { box-shadow: 0 0 32px rgba(0,221,133,0.25), 0 0 64px rgba(0,221,133,0.12); }
+    }
+
+    /* ── Wordmark ───────────────────────────────────────── */
+    .wordmark {
+      font-size: clamp(0.7rem, 2vw, 0.8rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── Headline ───────────────────────────────────────── */
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span.accent {
+      color: var(--accent);
+    }
+
+    /* ── Body copy ──────────────────────────────────────── */
+    .copy {
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      color: var(--fg-muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+    }
+
+    /* ── Divider ─────────────────────────────────────────── */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── Status badge ───────────────────────────────────── */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-dim);
+      border: 1px solid rgba(0,221,133,0.25);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 1.4s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 4rem;
+      font-size: 0.75rem;
+      color: #3a3a3a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .sigil { width: 52px; height: 52px; margin-bottom: 2rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="sigil" aria-hidden="true">
+      <!-- Flame / heat icon -->
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 22c4.418 0 8-3.134 8-7 0-2.5-1.5-4.5-3-6-0.5 2-1.5 3-3 3 0-3-2-5.5-2-8-2 1.5-4 4.5-4 7 0 1.5 0.5 2.5 1 3.5-1-0.5-1.5-1.5-1.5-2.5C6.5 14 7 16 7 17c0 2.761 2.239 5 5 5z"/>
+      </svg>
+    </div>
+
+    <p class="wordmark">Pornstar Kitchen</p>
+
+    <h1>Something<br /><span class="accent">entirely unique</span><br />is incoming.</h1>
+
+    <div class="divider"></div>
+
+    <p class="copy">
+      We are currently tuning the engine and restructuring our digital presence.
+      Check back soon for something entirely unique.
+    </p>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      System rebuild in progress
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="yr"></span> Pornstar Kitchen &mdash; All rights reserved
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
